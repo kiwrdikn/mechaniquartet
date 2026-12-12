@@ -1,0 +1,127 @@
+// 仮組みデザイン。明るい背景＋カテゴリ見出し＋アイコングリッド。
+$bg: #fdfcf8;
+$text: #33302a;
+$muted: #8a8478;
+$accent: #c96f4a;
+$line: #e6e0d2;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: $bg;
+  color: $text;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.7;
+}
+
+a { color: $accent; }
+
+.site-header {
+  padding: 2rem 1rem 1rem;
+  text-align: center;
+  .site-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: $text;
+    text-decoration: none;
+  }
+}
+
+.site-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.site-footer {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: $muted;
+  font-size: 0.85rem;
+  border-top: 1px solid $line;
+}
+
+.search-box {
+  margin: 0.5rem 0 1.5rem;
+  text-align: center;
+  input {
+    width: min(420px, 100%);
+    padding: 0.55rem 1rem;
+    font-size: 1rem;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: #fff;
+  }
+}
+
+.category {
+  margin-bottom: 2.5rem;
+  h2 {
+    font-size: 1.25rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid $line;
+  }
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 1.1rem 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    color: $text;
+    text-decoration: none;
+    &:hover .icon-name { color: $accent; }
+  }
+  img, .icon-placeholder {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+  }
+  .icon-placeholder {
+    display: grid;
+    place-items: center;
+    background: #f1ebdd;
+    border-radius: 12px;
+    font-size: 1.6rem;
+    color: $muted;
+  }
+  .icon-name {
+    font-size: 0.82rem;
+    line-height: 1.35;
+    text-align: center;
+    word-break: break-all;
+  }
+}
+
+.character {
+  max-width: 720px;
+  margin: 0 auto;
+  h1 { margin-bottom: 0.2rem; }
+  .meta { color: $muted; margin-top: 0; }
+  .back a { text-decoration: none; }
+  .char-figure {
+    margin: 1.2rem 0;
+    text-align: center;
+    img { max-width: 100%; height: auto; }
+  }
+  blockquote {
+    margin: 1rem 0;
+    padding: 0.4rem 1rem;
+    border-left: 3px solid $line;
+    color: #55504a;
+  }
+  hr { border: none; border-top: 1px solid $line; margin: 2rem 0; }
+  .toggle summary { cursor: pointer; color: $accent; }
+  .columns { display: flex; gap: 1.5rem; }
+  .column { flex: var(--ratio, 1); min-width: 0; }
+}

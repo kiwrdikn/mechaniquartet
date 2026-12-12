@@ -1,0 +1,23 @@
+---
+import '../styles/style.scss';
+const { title = 'Mechaniquartet', root = './' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href={root}>Mechaniquartet</a>
+  </header>
+  <main class="site-main">
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <p>キャラクター紹介サイト（仮）</p>
+  </footer>
+</body>
+</html>

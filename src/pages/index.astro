@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import characters from '../data/characters.json';
+
+const CATEGORY_ORDER = [
+  'DPPt+α', 'BW・B2W2', 'XY', 'ORAS', 'SM', '剣盾', 'BDSP', 'SV',
+  'サファリ関係', '単発', '異色家畜思想', 'Fée Art', '企画・自宅世界観＋α',
+];
+const groups = CATEGORY_ORDER
+  .map((cat) => ({
+    cat,
+    items: characters.filter((c) => c.categories.includes(cat)),
+  }))
+  .filter((g) => g.items.length);
+const others = characters.filter(
+  (c) => !c.categories.some((cat) => CATEGORY_ORDER.includes(cat)),
+);
+if (others.length) groups.push({ cat: 'その他', items: others });
+
+const href = (c) => (c.external ? c.url : `characters/${c.key}/`);
+---
+<Layout>
+  <div class="search-box">
+    <input id="search" type="search" placeholder="名前・種族で検索" aria-label="検索" />
+  </div>
+
+  {groups.map((g) => (
+    <section class="category" data-category={g.cat}>
+      <h2>{g.cat}</h2>
+      <ul class="icon-grid">
+        {g.items.map((c) => (
+          <li data-search={`${c.name} ${c.species}`}>
+            <a href={href(c)} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              {c.cover
+                ? <img src={c.cover} alt="" loading="lazy" />
+                : <span class="icon-placeholder">{c.name.slice(0, 1)}</span>}
+              <span class="icon-name">{c.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <script>
+    const input = document.getElementById('search');
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      document.querySelectorAll('.category').forEach((section) => {
+        let visible = 0;
+        section.querySelectorAll('li').forEach((li) => {
+          const hit = !q || li.dataset.search.toLowerCase().includes(q);
+          li.hidden = !hit;
+          if (hit) visible++;
+        });
+        section.hidden = visible === 0;
+      });
+    });
+  </script>
+</Layout>
