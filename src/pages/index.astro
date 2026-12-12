@@ -34,7 +34,6 @@ const href = (c) => (c.external ? c.url : `characters/${c.key}/`);
               {c.cover
                 ? <img src={c.cover} alt="" loading="lazy" />
                 : <span class="icon-placeholder">{c.name.slice(0, 1)}</span>}
-              <span class="icon-name">{c.name}{c.yomi ? `（${c.yomi}）` : ''}</span>
             </a>
           </li>
         ))}

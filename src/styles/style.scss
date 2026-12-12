@@ -1,124 +1,182 @@
-// 仮組みデザイン。明るい背景＋カテゴリ見出し＋アイコングリッド。
-$bg: #fdfcf8;
-$text: #33302a;
-$muted: #8a8478;
-$accent: #c96f4a;
-$line: #e6e0d2;
+// ゆめかわ寄りデザイン。淡いピンク×ラベンダー、リボン風カテゴリ見出し。
+$bg: #fdeef6;
+$text: #6b5b7a;
+$muted: #a48fb5;
+$accent: #e88bb8;
+$lavender: #b7a6e3;
+$line: #f3cfe0;
+$panel: rgba(255, 255, 255, 0.72);
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: $bg;
   color: $text;
-  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   line-height: 1.7;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(183, 166, 227, 0.35), transparent 22rem),
+    radial-gradient(circle at 94% 10%, rgba(246, 183, 214, 0.45), transparent 24rem),
+    radial-gradient(circle at 90% 92%, rgba(183, 166, 227, 0.3), transparent 22rem),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.35) 0 26px, transparent 26px 52px),
+    linear-gradient(160deg, #fff0f7 0%, #f3eafd 55%, #ffeef6 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 a { color: $accent; }
 
 .site-header {
-  padding: 2rem 1rem 1rem;
+  position: relative;
+  padding: 3rem 1rem 0.5rem;
   text-align: center;
   .site-title {
-    font-size: 1.8rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: $text;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #9a86c8;
     text-decoration: none;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+    &::before, &::after {
+      content: "✦";
+      margin: 0 0.6em;
+      font-size: 0.55em;
+      color: $accent;
+      vertical-align: 0.35em;
+    }
   }
 }
 
 .site-main {
-  max-width: 960px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 0 1rem 3rem;
+  padding: 0 1.2rem 3rem;
 }
 
 .site-footer {
-  padding: 2rem 1rem;
+  padding: 2rem 1rem 2.5rem;
   text-align: center;
   color: $muted;
   font-size: 0.85rem;
-  border-top: 1px solid $line;
 }
 
 .search-box {
-  margin: 0.5rem 0 1.5rem;
+  margin: 1rem 0 2.2rem;
   text-align: center;
   input {
-    width: min(420px, 100%);
-    padding: 0.55rem 1rem;
+    width: min(520px, 100%);
+    padding: 0.8rem 1.4rem;
     font-size: 1rem;
-    border: 1px solid $line;
+    color: $text;
+    border: 2px solid rgba(255, 255, 255, 0.9);
     border-radius: 999px;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 18px rgba(232, 139, 184, 0.22), inset 0 0 0 1px $line;
+    outline: none;
+    &::placeholder { color: $muted; }
+    &:focus { box-shadow: 0 4px 22px rgba(183, 166, 227, 0.4), inset 0 0 0 1px $lavender; }
   }
 }
 
 .category {
-  margin-bottom: 2.5rem;
+  position: relative;
+  margin-bottom: 2.6rem;
+  padding: 2rem 1.6rem 1.6rem;
+  background: $panel;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  box-shadow: 0 8px 28px rgba(183, 166, 227, 0.18), inset 0 0 0 1px rgba(243, 207, 224, 0.6);
   h2 {
-    font-size: 1.25rem;
-    padding-bottom: 0.35rem;
-    border-bottom: 2px solid $line;
+    position: absolute;
+    top: -1.05rem;
+    left: 1.4rem;
+    margin: 0;
+    padding: 0.28rem 1.5rem 0.34rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: linear-gradient(90deg, $lavender, #c9b8ec);
+    border-radius: 6px 14px 14px 6px;
+    box-shadow: 0 4px 12px rgba(183, 166, 227, 0.45);
+    transform: rotate(-1.2deg);
+    &::after {
+      content: " ✦";
+      font-size: 0.8em;
+      opacity: 0.9;
+    }
   }
 }
 
 .icon-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 1.1rem 0.6rem;
-  margin: 1rem 0 0;
+  gap: 1.4rem 0.8rem;
+  margin: 0;
   padding: 0;
   list-style: none;
+  align-items: end;
 
   a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.35rem;
-    color: $text;
     text-decoration: none;
-    &:hover .icon-name { color: $accent; }
+    transition: transform 0.15s ease;
+    &:hover { transform: translateY(-4px); }
   }
   img {
     image-rendering: pixelated;
+    filter: drop-shadow(0 3px 4px rgba(154, 134, 200, 0.35));
   }
   .icon-placeholder {
     display: grid;
     place-items: center;
-    background: #f1ebdd;
-    border-radius: 12px;
-    font-size: 1.6rem;
+    width: 64px;
+    height: 54px;
+    background: #f7e3f0;
+    border-radius: 14px;
+    font-size: 1.4rem;
     color: $muted;
-  }
-  .icon-name {
-    font-size: 0.82rem;
-    line-height: 1.35;
-    text-align: center;
-    word-break: break-all;
   }
 }
 
 .character {
-  max-width: 720px;
-  margin: 0 auto;
-  h1 { margin-bottom: 0.2rem; }
+  max-width: 760px;
+  margin: 1rem auto 0;
+  padding: 2.2rem 2.4rem;
+  background: $panel;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  box-shadow: 0 8px 28px rgba(183, 166, 227, 0.18);
+  h1 {
+    margin-bottom: 0.2rem;
+    color: #9a86c8;
+    font-family: Georgia, "Hiragino Mincho ProN", serif;
+    font-weight: 500;
+  }
   .meta { color: $muted; margin-top: 0; }
   .back a { text-decoration: none; }
   .char-figure {
     margin: 1.2rem 0;
     text-align: center;
-    img { max-width: 100%; height: auto; }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(183, 166, 227, 0.25);
+    }
   }
   blockquote {
     margin: 1rem 0;
     padding: 0.4rem 1rem;
-    border-left: 3px solid $line;
-    color: #55504a;
+    border-left: 3px solid $accent;
+    color: #7d6a92;
+    background: rgba(255, 240, 247, 0.7);
+    border-radius: 0 14px 14px 0;
   }
-  hr { border: none; border-top: 1px solid $line; margin: 2rem 0; }
+  hr { border: none; border-top: 1.5px dashed $line; margin: 2rem 0; }
   .toggle summary { cursor: pointer; color: $accent; }
   .columns { display: flex; gap: 1.5rem; }
   .column { flex: var(--ratio, 1); min-width: 0; }
