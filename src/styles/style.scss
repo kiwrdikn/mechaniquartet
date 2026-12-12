@@ -82,10 +82,8 @@ a { color: $accent; }
     text-decoration: none;
     &:hover .icon-name { color: $accent; }
   }
-  img, .icon-placeholder {
-    width: 84px;
-    height: 84px;
-    object-fit: contain;
+  img {
+    image-rendering: pixelated;
   }
   .icon-placeholder {
     display: grid;

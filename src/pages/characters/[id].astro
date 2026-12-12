@@ -18,7 +18,7 @@ const meta = [
 <Layout title={`${c.name} | Mechaniquartet`} root="../../">
   <article class="character">
     <p class="back"><a href="../../">← 一覧へ戻る</a></p>
-    <h1>{c.name}</h1>
+    <h1>{c.name}{c.yomi ? `（${c.yomi}）` : ''}</h1>
     {meta.length > 0 && <p class="meta">{meta.join('　')}</p>}
     <div class="body">
       <NotionBlocks blocks={c.blocks} root="../../" />

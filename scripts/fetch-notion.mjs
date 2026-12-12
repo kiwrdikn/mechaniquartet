@@ -52,13 +52,23 @@ async function buildImages() {
 }
 
 // ---------- ブロック正規化 ----------
+// Notion内部リンク（ページメンション）は該当キャラへの相対パスに変換する。
+// 外部サイト優先のキャラは個別ページが無いため元URLへ飛ばす。
+let pageLinks = new Map(); // pageId -> href
 function rich(arr = []) {
-  return arr.map((r) => ({
-    text: r.plain_text ?? '',
-    bold: !!r.annotations?.bold,
-    italic: !!r.annotations?.italic,
-    href: r.href ?? null,
-  })).filter((r) => r.text);
+  return arr.map((r) => {
+    let href = r.href ?? null;
+    if (r.type === 'mention' && r.mention?.type === 'page') {
+      href = pageLinks.get(r.mention.page.id) ?? null;
+    }
+    return {
+      text: r.plain_text ?? '',
+      bold: !!r.annotations?.bold,
+      italic: !!r.annotations?.italic,
+      href,
+      internal: !!href && !/^https?:/.test(href),
+    };
+  }).filter((r) => r.text);
 }
 function normalizeBlocks(blocks, pageKey) {
   const out = [];
@@ -141,6 +151,7 @@ function normalizeRow(row, blocksById) {
     id: row.id,
     key,
     name,
+    yomi: text(p['読み仮名']),
     species: text(p['種族']),
     gender: p['性別']?.select?.name ?? '',
     shiny: !!p['色違い']?.checkbox,
@@ -204,6 +215,12 @@ if (process.env.NOTION_TOKEN) {
   console.log('NOTION_TOKEN が無いため source/raw.json を使用');
 }
 
+pageLinks = new Map(raw.rows.map((r) => {
+  const key = r.id.replaceAll('-', '').slice(-8);
+  const external = !!r.properties['外部サイト優先']?.checkbox;
+  const url = r.properties['元URL']?.url ?? '';
+  return [r.id, external ? url : `../${key}/`];
+}));
 const characters = raw.rows
   .map((r) => normalizeRow(r, raw.blocks))
   .filter((c) => c.published);
