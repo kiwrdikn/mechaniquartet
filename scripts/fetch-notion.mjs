@@ -197,6 +197,9 @@ async function fetchViaApi(token) {
     return out;
   }
 
+  const ds = await notion.dataSources.retrieve({ data_source_id: DATA_SOURCE_ID });
+  const iconUrl = ds.icon?.external?.url ?? ds.icon?.file?.url ?? null;
+
   const blocks = {};
   for (const r of rows) {
     const p = r.properties;
@@ -204,7 +207,7 @@ async function fetchViaApi(token) {
       blocks[r.id] = await children(r.id);
     }
   }
-  return { rows, blocks };
+  return { rows, blocks, iconUrl };
 }
 
 let raw;
@@ -226,6 +229,15 @@ const characters = raw.rows
   .filter((c) => c.published);
 
 await buildImages();
+if (raw.iconUrl) {
+  const res = await fetch(raw.iconUrl);
+  if (res.ok) {
+    const input = Buffer.from(await res.arrayBuffer());
+    await sharp(input).resize(128, 128, { fit: 'cover' })
+      .png().toFile(path.join(ROOT, 'public/favicon.png'));
+    console.log('favicon: public/favicon.png');
+  }
+}
 await fs.writeFile(
   path.join(DATA_DIR, 'characters.json'),
   JSON.stringify(characters, null, 1),

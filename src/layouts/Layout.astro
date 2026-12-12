@@ -8,6 +8,7 @@ const { title = 'Mechaniquartet', root = './' } = Astro.props;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
+  <link rel="icon" type="image/png" href={root + 'favicon.png'} />
 </head>
 <body>
   <header class="site-header">
@@ -16,8 +17,5 @@ const { title = 'Mechaniquartet', root = './' } = Astro.props;
   <main class="site-main">
     <slot />
   </main>
-  <footer class="site-footer">
-    <p>キャラクター紹介サイト（仮）</p>
-  </footer>
 </body>
 </html>

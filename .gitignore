@@ -5,3 +5,4 @@ dist/
 source/
 src/data/*.json
 public/images/
+public/favicon.png
